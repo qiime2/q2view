@@ -39,7 +39,10 @@
             onclick={() =>
               history.pushState({}, "", "/about/" + window.location.search)}
             >Click here to learn more.
-          </a>
+          </a><br />
+          <code class="font-mono">rachis-view</code> was formerly called QIIME 2
+          View. What's <code class="font-mono">rachis</code>? Learn more
+          <a href="https://news.rachis.org/en/latest/2025-10-23-q2f-transition/">here</a>.
         </p>
         <div id="home-top">
           <div class="min-w-0">
