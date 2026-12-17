@@ -68,9 +68,9 @@
 
 <svelte:head>
   {#if $readerModel.name}
-  <title>{$readerModel.name} - QIIME 2 View</title>
+  <title>{$readerModel.name} - rachis-view</title>
   {:else}
-  <title>QIIME 2 View</title>
+  <title>rachis-view</title>
   {/if}
 </svelte:head>
 
@@ -81,7 +81,10 @@
   <div class="nav-wrapper mx-2">
     <div id="nav-container" class="max-width">
       <button onclick={navLogoClicked} class='ml-1'>
-        <a href='/'><img id="navlogo" src="/images/q2view.png" alt="QIIME 2 view logo" /></a>
+        <a href='/' id="navlogo">
+          <img src="/images/rachis-stamp.svg" alt="" />
+          <code>rachis-view</code>
+        </a>
       </button>
       {#if $readerModel.name}
         <ul class="mx-auto flex">
@@ -220,7 +223,19 @@
   }
 
   #navlogo {
-    @apply my-1 h-10;
+    height: 40px;
+    color: #1a414c;
+    text-decoration: none;
+    @apply my-1 flex items-center gap-2 text-xl font-semibold;
+  }
+
+  #navlogo code {
+    @apply font-mono;
+  }
+
+  #navlogo img {
+    width: 40px;
+    height: 40px;
   }
 
   #dropdown {
