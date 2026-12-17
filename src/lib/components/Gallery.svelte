@@ -9,35 +9,28 @@
 
   let currentPage: number = $state(1);
   let numPages: number = $state();
-  // A 1440p screen fits two rows well. A 1080p screen JUST ABOUT fits one row.
-  // There are 3 cards per row.
-  let numRows: number = screen.height >= 1440 ? 2 : 1;
+  // Six fill whole rows of three, two or one.
+  let cardsPerPage: number = $state(6);
 
-  // We need to derive the number of columns from the screen width and then
-  // derive the number of rows from a combination of the number of columns and
-  // the number of cards per page. I wanted to do this in a more clever way
-  // using tailwind breakpoints, but I wasn't sure how (or if that is even
-  // possible), so I ended up using this instead.
+  // The number of columns comes from the width of the gallery itself, which
+  // shares the window with the news and the Spotlight on wide screens.
   let numCols: number = $state();
-  let cardsPerPage: number = $state();
+  const LARGE_BREAKPOINT = 850;
+  const SMALL_BREAKPOINT = 640;
 
-  const LARGE_BREAKPOINT = 1110;
-  const MEDIUM_BREAKPOINT = 980;
-  const SMALL_BREAKPOINT = 768;
+  let pageControls: HTMLElement;
 
   onMount(() => {
     function handleResize() {
-      if (window.innerWidth >= LARGE_BREAKPOINT) {
-        numCols = 4;
-      } else if (window.innerWidth >= MEDIUM_BREAKPOINT) {
+      const width = pageControls.clientWidth;
+
+      if (width >= LARGE_BREAKPOINT) {
         numCols = 3;
-      } else if (window.innerWidth >= SMALL_BREAKPOINT) {
+      } else if (width >= SMALL_BREAKPOINT) {
         numCols = 2;
       } else {
         numCols = 1;
       }
-
-      cardsPerPage = numCols * numRows;
     }
 
     handleResize();
@@ -134,15 +127,14 @@
     </h3>
   {:else}
     <div class="grid gap-6"
-         style="grid-template-columns: repeat({numCols}, minmax(0, 1fr));
-                grid-template-rows: repeat({numRows}, minmax(0, 1fr));">
+         style="grid-template-columns: repeat({numCols}, minmax(0, 1fr));">
       {#each filteredGalleryEntries.slice((currentPage - 1) * cardsPerPage, currentPage * cardsPerPage) as galleryEntry}
         <GalleryCard {...galleryEntry}/>
       {/each}
     </div>
   {/if}
 {/await}
-<div id="pageControls" class='mt-4'>
+<div id="pageControls" class='mt-4' bind:this={pageControls}>
   <div></div>
   <div class="mx-auto">
     <button

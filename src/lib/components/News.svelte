@@ -1,11 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import { getStacks } from "$lib/scripts/stacks";
 
   // The newest posts on rachis.org/news, read every time the page loads.
-  // library.rachis.org's daily build collects them from rachis.org's RSS feed
-  // (which sends no CORS header) into stacks.json, which Cloudflare Pages
-  // serves with access-control-allow-origin: *.
-  const STACKS_URL = "https://library.rachis.org/json/stacks.json";
   const COUNT = 4;
 
   interface Post {
@@ -22,11 +19,7 @@
 
   onMount(async () => {
     try {
-      const response = await fetch(STACKS_URL, { signal: AbortSignal.timeout(10000) });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      posts = ((await response.json()).news || []).slice(0, COUNT);
+      posts = ((await getStacks()).news || []).slice(0, COUNT);
       status = posts.length ? "ok" : "unavailable";
     } catch (error) {
       status = "unavailable";

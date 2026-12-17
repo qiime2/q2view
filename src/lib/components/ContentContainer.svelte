@@ -8,6 +8,7 @@
   import Iframe from "$lib/components/Iframe.svelte";
   import Gallery from "$lib/components/Gallery.svelte";
   import News from "$lib/components/News.svelte";
+  import Spotlight from "$lib/components/Spotlight.svelte";
   import Citations from "$lib/components/Citations.svelte";
   import DropZone from "$lib/components/DropZone.svelte";
   import UrlInput from "$lib/components/UrlInput.svelte";
@@ -44,16 +45,17 @@
           View. What's <code class="font-mono">rachis</code>? Learn more
           <a href="https://news.rachis.org/en/latest/2025-10-23-q2f-transition/">here</a>.
         </p>
-        <div id="home-top">
+        <div id="home-columns">
           <div class="min-w-0">
             <DropZone />
             <UrlInput />
+            <Gallery />
           </div>
-          <div class="min-w-0">
+          <div class="rail">
             <News />
+            <Spotlight />
           </div>
         </div>
-        <Gallery />
       </div>
     {/if}
     <div
@@ -149,18 +151,26 @@
     @apply mb-4
     pt-5;
   }
-  /* The news beside the drop zone from 1024 px, under the link line below */
-  #home-top {
+  /* From 1024 px the news and, under it, the Spotlight in a column beside the
+     drop zone and the gallery; below that, one column with them at the end */
+  #home-columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    column-gap: 2.5rem;
-    @apply mb-4;
+    gap: 2rem 2.5rem;
   }
 
   @media (min-width: 1024px) {
-    #home-top {
+    #home-columns {
       grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
     }
+  }
+
+  .rail {
+    min-width: 0;
+  }
+
+  .rail > :global(.spotlight) {
+    margin-top: 1.5rem;
   }
 
   .tab.iframe {
