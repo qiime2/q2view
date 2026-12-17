@@ -7,6 +7,7 @@
   import Data from "$lib/components/Data.svelte";
   import Iframe from "$lib/components/Iframe.svelte";
   import Gallery from "$lib/components/Gallery.svelte";
+  import News from "$lib/components/News.svelte";
   import Citations from "$lib/components/Citations.svelte";
   import DropZone from "$lib/components/DropZone.svelte";
   import UrlInput from "$lib/components/UrlInput.svelte";
@@ -40,8 +41,15 @@
             >Click here to learn more.
           </a>
         </p>
-        <DropZone />
-        <UrlInput />
+        <div id="home-top">
+          <div class="min-w-0">
+            <DropZone />
+            <UrlInput />
+          </div>
+          <div class="min-w-0">
+            <News />
+          </div>
+        </div>
         <Gallery />
       </div>
     {/if}
@@ -138,6 +146,20 @@
     @apply mb-4
     pt-5;
   }
+  /* The news beside the drop zone from 1024 px, under the link line below */
+  #home-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 2.5rem;
+    @apply mb-4;
+  }
+
+  @media (min-width: 1024px) {
+    #home-top {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+  }
+
   .tab.iframe {
     @apply pt-0;
   }
